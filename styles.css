@@ -232,8 +232,8 @@ body.stargazing-page { background-color: #050914; background-image: none; }
 /* ---- Sliding book: one spread at a time, turn the pages ---- */
 .book { position: relative; padding: 1rem 0 2rem; }
 .book-stage { position: relative; }
-.book-viewport { overflow: hidden; border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
-.book-track { display: flex; transition: transform 0.55s ease; }
+.book-viewport { overflow: hidden; border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); transition: height 0.4s ease; }
+.book-track { display: flex; align-items: flex-start; transition: transform 0.55s ease; }
 .book-track .spread { flex: 0 0 100%; margin: 0; box-shadow: none; }
 .book-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -252,11 +252,18 @@ body.stargazing-page { background-color: #050914; background-image: none; }
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 .spread-photo { display: flex; flex-direction: column; }
-.spread-photo img { width: 100%; height: 100%; object-fit: cover; display: block; flex: 1; min-height: 0; }
+.spread-photo img { width: 100%; height: 100%; object-fit: contain; display: block; flex: 1; min-height: 0; }
 .spread-story { padding: 2.5rem 2.25rem; color: #111; display: flex; flex-direction: column; justify-content: center; }
 .spread-story h3 { color: #111; font-size: 1.6rem; margin-bottom: 0.75rem; }
 .spread-story p { color: #111; }
 .spread.flip .spread-photo { order: 2; }
+
+/* ---- Stacked spreads: photo on top, story below, full photo always visible ---- */
+.spread.stacked { grid-template-columns: 1fr; }
+.spread.stacked .spread-photo { order: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0.5rem; align-items: center; padding: 1rem; }
+.spread.stacked .spread-photo img { height: auto; flex: none; }
+.spread.stacked .spread-photo img:only-child { max-width: 560px; margin: 0 auto; }
+.spread.stacked .spread-story { padding: 0.5rem 2.25rem 2.5rem; }
 
 /* ---- Gallery page title ---- */
 .gallery-title {
@@ -340,6 +347,8 @@ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2.
   .spread { grid-template-columns: 1fr; }
   .spread.flip .spread-photo { order: 0; }
   .spread-story { padding: 1.75rem 1.5rem; }
+  .spread-photo img { height: auto; }
+  .spread.stacked .spread-story { padding: 0.5rem 1.5rem 1.75rem; }
   .book-nav { width: 2.4rem; height: 2.4rem; font-size: 1.4rem; }
   .book-nav.prev { left: 0.4rem; }
   .book-nav.next { right: 0.4rem; }
