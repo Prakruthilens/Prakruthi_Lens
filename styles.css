@@ -70,9 +70,6 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 5vw; }
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(15, 20, 10, 0.38), transparent 32%, transparent 72%, rgba(15, 20, 10, 0.18));
 }
-.doodle { position: absolute; bottom: -44px; width: min(300px, 36vw); height: auto; z-index: 3; pointer-events: none; }
-.doodle.left { left: -12px; }
-.doodle.right { right: -12px; transform: scaleX(-1); }
 
 .hero-veil {
   position: absolute; inset: 0; z-index: 3;
@@ -199,7 +196,6 @@ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2.
   .brand { order: -1; flex-basis: 100%; text-align: center; font-size: 2.2rem; }
   .nav-left, .nav-right { gap: 1.4rem; }
   .hero-full { min-height: 520px; }
-  .doodle { bottom: -30px; width: min(210px, 44vw); }
   .feature-row { grid-template-columns: 1fr; gap: 1.4rem; }
   .feature-row.flip .feature-photo { order: 0; }
   .features { gap: 2.75rem; }
