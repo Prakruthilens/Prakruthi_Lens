@@ -250,6 +250,11 @@ body.stargazing-page { background-color: #050914; background-image: none; }
   color: var(--ink); margin: 0 0 0.5rem;
 }
 .gallery-intro { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto 2.5rem; }
+
+/* ---- Nature Gallery page: dark brown background so the white nav shows ---- */
+body.gallery-page { background-color: #2b1d14; background-image: none; }
+.gallery-page .gallery-title { color: #f5ead6; }
+.gallery-page .gallery-intro { color: rgba(245, 234, 214, 0.75); }
 .page-banner h1 {
   position: relative; z-index: 2;
   font-family: "Caveat", cursive; font-weight: 700;
