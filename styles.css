@@ -260,8 +260,8 @@ body.stargazing-page { background-color: #050914; background-image: none; }
 
 /* ---- Stacked spreads: photo on top, story below, full photo always visible ---- */
 .spread.stacked { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-.spread.stacked .spread-photo { order: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0.5rem; align-items: center; padding: 1rem; }
-.spread.stacked .spread-photo img { height: 100%; flex: none; }
+.spread.stacked .spread-photo { order: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 0.5rem; align-items: stretch; padding: 1rem; }
+.spread.stacked .spread-photo img { height: auto; flex: none; align-self: stretch; }
 
 .spread.stacked .spread-story { padding: 0.5rem 2.25rem 2.5rem; text-align: center; }
 
