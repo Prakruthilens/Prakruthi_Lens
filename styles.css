@@ -252,7 +252,7 @@ body.stargazing-page { background-color: #050914; background-image: none; }
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 .spread-photo { display: grid; grid-auto-rows: minmax(0, 1fr); align-items: stretch; }
-.spread-photo img { width: 100%; height: auto; object-fit: contain; display: block; align-self: stretch; }
+.spread-photo img { width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0; min-width: 0; }
 .spread-story { padding: 2.5rem 2.25rem; color: #111; display: flex; flex-direction: column; justify-content: center; }
 .spread-story h3 { color: #111; font-size: 1.6rem; margin-bottom: 0.75rem; }
 .spread-story p { color: #111; }
@@ -261,7 +261,7 @@ body.stargazing-page { background-color: #050914; background-image: none; }
 /* ---- Stacked spreads: photo on top, story below, full photo always visible ---- */
 .spread.stacked { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
 .spread.stacked .spread-photo { order: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 0.5rem; align-items: stretch; padding: 1rem; }
-.spread.stacked .spread-photo img { height: auto; flex: none; align-self: stretch; }
+.spread.stacked .spread-photo img { width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0; min-width: 0; }
 
 .spread.stacked .spread-story { padding: 0.5rem 2.25rem 2.5rem; text-align: center; }
 
