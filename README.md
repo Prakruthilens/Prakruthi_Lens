@@ -1,6 +1,6 @@
 # Prakruthi Lens — Portfolio
 
-Personal portfolio for **Prakruthi Lens** — photography, and the engineering work behind it.
+Professional photography portfolio for **Prakruthi Lens** — landscapes, road trips, and the quiet moments in between.
 
 Live site: **https://prakruthilens.github.io/Prakruthi_Lens/**
 
