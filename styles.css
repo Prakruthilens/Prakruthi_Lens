@@ -136,18 +136,10 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 5vw; }
 main, footer { position: relative; }
 
 
-/* ---- My Story highlights & moment pills ---- */
+/* ---- My Story highlights ---- */
 .hl-forest { color: var(--forest); font-weight: 700; }
 .hl-ember { color: var(--ember); font-weight: 700; }
 .hl-amber { color: #a86f14; font-weight: 700; }
-.moments { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
-.moments span {
-  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
-  padding: 0.45rem 0.95rem; font-size: 0.92rem; font-weight: 500; color: var(--ink);
-  box-shadow: 0 4px 12px rgba(90, 50, 20, 0.08);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.moments span:hover { border-color: var(--ember); transform: translateY(-2px); }
 
 .section { padding: 3rem 0; border-top: 1px solid var(--line); }
 .section p + p { margin-top: 0.9rem; }
