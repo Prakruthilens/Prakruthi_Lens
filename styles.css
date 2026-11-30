@@ -229,7 +229,23 @@ body.stargazing-page { background-color: #050914; background-image: none; }
 .stargazing-page .stargazing-intro p { color: #fdf6e9; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
 
 /* ---- Notebook spreads: grey pages, black text ---- */
-.notebook { display: flex; flex-direction: column; gap: 2.5rem; padding: 1rem 0 3rem; }
+/* ---- Sliding book: one spread at a time, turn the pages ---- */
+.book { position: relative; padding: 1rem 0 2rem; }
+.book-stage { position: relative; }
+.book-viewport { overflow: hidden; border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
+.book-track { display: flex; transition: transform 0.55s ease; }
+.book-track .spread { flex: 0 0 100%; margin: 0; box-shadow: none; }
+.book-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 3rem; height: 3rem; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(43, 29, 20, 0.8); color: #fff; font-size: 1.7rem; line-height: 1;
+  display: flex; align-items: center; justify-content: center; z-index: 5;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); padding: 0 0 0.15rem;
+}
+.book-nav.prev { left: 0.75rem; }
+.book-nav.next { right: 0.75rem; }
+.book-nav:disabled { opacity: 0.3; cursor: default; }
+.book-counter { text-align: center; color: rgba(255, 248, 236, 0.85); margin-top: 1.25rem; font-weight: 600; letter-spacing: 0.15em; }
 .spread {
   display: grid; grid-template-columns: 1fr 1fr;
   background: #e8e6e1; border-radius: 6px; overflow: hidden;
@@ -324,11 +340,15 @@ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2.
   .spread { grid-template-columns: 1fr; }
   .spread.flip .spread-photo { order: 0; }
   .spread-story { padding: 1.75rem 1.5rem; }
+  .book-nav { width: 2.4rem; height: 2.4rem; font-size: 1.4rem; }
+  .book-nav.prev { left: 0.4rem; }
+  .book-nav.next { right: 0.4rem; }
   .features { gap: 2.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-bg, .hero-title, .hero-veil, .scroll-cue, .slide, .slide-hint, .about-bg, .about-title, .overlay-title { animation: none !important; }
   .hero-title, .hero-veil, .scroll-cue, .slide-hint, .about-title, .overlay-title { opacity: 1 !important; transform: none !important; }
+  .book-track { transition: none !important; }
   .slide.active { opacity: 1 !important; }
 }
