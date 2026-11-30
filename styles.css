@@ -355,7 +355,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2.
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg, .hero-title, .hero-veil, .scroll-cue, .slide, .slide-hint, .about-bg, .about-title, .overlay-title { animation: none !important; }
+  .hero-bg, .hero-title, .hero-title::after, .hero-veil, .scroll-cue, .slide, .slide-hint, .about-bg, .about-title, .overlay-title { animation: none !important; }
   .hero-title, .hero-veil, .scroll-cue, .slide-hint, .about-title, .overlay-title { opacity: 1 !important; transform: none !important; }
   .book-track { transition: none !important; }
   .slide.active { opacity: 1 !important; }
@@ -382,4 +382,32 @@ body.gallery-page, body.stargazing-page { height: 100vh; height: 100dvh; overflo
 .gallery-page .book-track .spread, .stargazing-page .book-track .spread { height: 100%; }
 .gallery-page .book-counter, .stargazing-page .book-counter { margin-top: 0.75rem; }
 
-
+/* ---- Home page title: only the letter edges glow gold, sweeping left to right ---- */
+body.home-page .hero-title::after {
+  content: "Prakruthi Lens";
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font: inherit; letter-spacing: inherit; line-height: inherit; text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 207, 110, 0.7);
+  text-stroke: 2px rgba(255, 207, 110, 0.7);
+  filter: drop-shadow(0 0 12px rgba(255, 195, 80, 0.5)) drop-shadow(0 0 34px rgba(255, 175, 50, 0.3));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 25%, black 75%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 25%, black 75%, transparent 100%);
+  -webkit-mask-size: 50% 100%;
+  mask-size: 50% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: -100% 0;
+  mask-position: -100% 0;
+  opacity: 0;
+  animation: goldEdgeSweep 5.6s cubic-bezier(0.22, 0.61, 0.36, 1) 2s infinite;
+  pointer-events: none;
+}
+@keyframes goldEdgeSweep {
+  0% { -webkit-mask-position: -100% 0; mask-position: -100% 0; opacity: 0; }
+  5% { opacity: 1; }
+  25% { -webkit-mask-position: 200% 0; mask-position: 200% 0; opacity: 1; }
+  30% { opacity: 0; }
+  100% { -webkit-mask-position: 200% 0; mask-position: 200% 0; opacity: 0; }
+}
