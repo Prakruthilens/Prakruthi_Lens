@@ -104,16 +104,12 @@
   var nextBtn = book.querySelector('.book-nav.next');
   var index = 0;
   totalEl.textContent = spreads.length;
-  function fit() {
-    viewport.style.height = spreads[index].offsetHeight + 'px';
-  }
   function go(i) {
     index = Math.max(0, Math.min(spreads.length - 1, i));
     track.style.transform = 'translateX(' + (-index * 100) + '%)';
     pageEl.textContent = index + 1;
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === spreads.length - 1;
-    fit();
   }
   prevBtn.addEventListener('click', function (e) { e.stopPropagation(); go(index - 1); });
   nextBtn.addEventListener('click', function (e) { e.stopPropagation(); go(index + 1); });
@@ -134,9 +130,6 @@
     else if (dx > 50) go(index - 1);
     startX = null;
   }, { passive: true });
-  window.addEventListener('load', fit);
-  window.addEventListener('resize', fit);
-  setTimeout(fit, 600);
   go(0);
 })();
 </script>
