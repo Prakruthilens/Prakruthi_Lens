@@ -382,3 +382,17 @@ body.gallery-page, body.stargazing-page { height: 100vh; height: 100dvh; overflo
 .gallery-page .book-track, .stargazing-page .book-track { height: 100%; align-items: stretch; }
 .gallery-page .book-track .spread, .stargazing-page .book-track .spread { height: 100%; }
 .gallery-page .book-counter, .stargazing-page .book-counter { margin-top: 0.75rem; }
+
+/* ---- Contact page: black, lower arc, white text ---- */
+body.contact-page { background-color: #000; background-image: none; color: #fff; }
+body.contact-page .page-banner { background-image: none; background-color: #000; height: auto; min-height: 0; padding: 2rem 0 0; }
+body.contact-page .page-banner::after { display: none; }
+body.contact-page .page-banner h1 { font-family: Fraunces, serif; font-weight: 600; text-transform: none; letter-spacing: 0; }
+body.contact-page .section.contact { padding: 2rem 0 2.5rem; }
+body.contact-page .contact h2 { color: #fff; }
+body.contact-page .contact p { color: #fff; }
+body.contact-page .contact-arc { position: relative; width: 100%; }
+body.contact-page .contact-arc-img { display: block; width: 100%; height: auto; }
+body.contact-page .contact-arc .socials { position: absolute; top: 26%; left: 0; right: 0; text-align: center; margin: 0; color: #fff; }
+body.contact-page .contact-arc .socials a { color: #fff; text-decoration: none; }
+body.contact-page footer { border-top: none; color: #fff; }
