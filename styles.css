@@ -138,6 +138,24 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 5vw; }
 }
 .btn:hover { text-decoration: none; background: var(--forest); color: #fff; }
 .btn.primary { background: var(--ember); border-color: var(--ember); color: #fff; }
+
+/* ---- Gallery dropdown on the home page ---- */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-toggle { cursor: pointer; font-family: inherit; }
+.dropdown-toggle .caret { margin-left: 0.35rem; display: inline-block; transition: transform 0.2s ease; }
+.dropdown.open .dropdown-toggle .caret { transform: rotate(180deg); }
+.dropdown-menu {
+  display: none; position: absolute; left: 50%; transform: translateX(-50%);
+  top: calc(100% + 0.5rem); min-width: 12rem; z-index: 30;
+  background: #fdf8ef; border: 1px solid rgba(51, 38, 28, 0.15); border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25); padding: 0.4rem; text-align: left;
+}
+.dropdown.open .dropdown-menu { display: block; }
+.dropdown-menu a {
+  display: block; padding: 0.6rem 0.9rem; border-radius: 8px;
+  color: var(--ink); font-weight: 600; font-size: 0.95rem;
+}
+.dropdown-menu a:hover { background: rgba(51, 38, 28, 0.08); text-decoration: none; }
 .btn.primary:hover { background: var(--russet); border-color: var(--russet); }
 
 /* ---- Active nav link ---- */

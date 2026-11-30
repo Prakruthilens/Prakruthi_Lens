@@ -35,7 +35,13 @@
     <h2>Eyes meet the nature</h2>
     <p class="section-lede">Photography is my way of slowing down and keeping the quiet moments that move me. Step inside — the stories behind the photographs are waiting.</p>
     <div class="actions">
-      <a class="btn primary" href="gallery.html">View the Gallery</a>
+      <div class="dropdown">
+        <button class="btn primary dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">View the Gallery <span class="caret">&#x25BE;</span></button>
+        <div class="dropdown-menu">
+          <a href="gallery.html">Nature</a>
+          <a href="stargazing.html">Stargazing</a>
+        </div>
+      </div>
       <a class="btn" href="about.html">My Story</a>
     </div>
   </section>
@@ -44,5 +50,24 @@
 <footer>
   <p>© 2026 Prakruthi Lens · Built with GitHub Pages</p>
 </footer>
+<script>
+(function () {
+  var dd = document.querySelector('.dropdown');
+  if (!dd) return;
+  var btn = dd.querySelector('.dropdown-toggle');
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function () {
+    dd.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+</script>
 </body>
 </html>
