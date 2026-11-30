@@ -259,11 +259,11 @@ body.stargazing-page { background-color: #050914; background-image: none; }
 .spread.flip .spread-photo { order: 2; }
 
 /* ---- Stacked spreads: photo on top, story below, full photo always visible ---- */
-.spread.stacked { grid-template-columns: 1fr; }
+.spread.stacked { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
 .spread.stacked .spread-photo { order: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 0.5rem; align-items: center; padding: 1rem; }
-.spread.stacked .spread-photo img { height: auto; flex: none; }
+.spread.stacked .spread-photo img { height: 100%; flex: none; }
 .spread.stacked .spread-photo img:only-child { max-width: 560px; margin: 0 auto; }
-.spread.stacked .spread-story { padding: 0.5rem 2.25rem 2.5rem; }
+.spread.stacked .spread-story { padding: 0.5rem 2.25rem 2.5rem; text-align: center; }
 
 /* ---- Gallery page title ---- */
 .gallery-title {
@@ -347,7 +347,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2.
   .spread { grid-template-columns: 1fr; }
   .spread.flip .spread-photo { order: 0; }
   .spread-story { padding: 1.75rem 1.5rem; }
-  .spread-photo img { height: auto; }
+  .spread { grid-template-rows: minmax(0, 1fr) auto; }
   .spread.stacked .spread-story { padding: 0.5rem 1.5rem 1.75rem; }
   .book-nav { width: 2.4rem; height: 2.4rem; font-size: 1.4rem; }
   .book-nav.prev { left: 0.4rem; }
@@ -361,3 +361,24 @@ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2.
   .book-track { transition: none !important; }
   .slide.active { opacity: 1 !important; }
 }
+
+
+/* ---- Book pages fill the window: the book is the window, no page scroll ---- */
+body.gallery-page, body.stargazing-page { height: 100vh; height: 100dvh; overflow: hidden; }
+.gallery-page main, .stargazing-page main {
+  height: 100vh; height: 100dvh; max-width: none;
+  display: flex; flex-direction: column;
+  padding: 4.75rem 1rem 0.75rem;
+}
+.gallery-page footer, .stargazing-page footer { display: none; }
+.gallery-page .gallery-title { padding-top: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 0.25rem; }
+.gallery-page .gallery-intro { margin: 0 auto 0.75rem; font-size: 0.95rem; }
+.stargazing-page .overlay-title { padding-top: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 0.5rem; }
+.stargazing-page .stargazing-intro { max-width: 720px; margin: 0 auto 0.75rem; }
+.stargazing-page .stargazing-intro p { margin-bottom: 0.5rem; font-size: 0.95rem; line-height: 1.5; }
+.gallery-page .book, .stargazing-page .book { flex: 1; min-height: 0; padding: 0; display: flex; flex-direction: column; }
+.gallery-page .book-stage, .stargazing-page .book-stage { flex: 1; min-height: 0; }
+.gallery-page .book-viewport, .stargazing-page .book-viewport { height: 100%; }
+.gallery-page .book-track, .stargazing-page .book-track { height: 100%; align-items: stretch; }
+.gallery-page .book-track .spread, .stargazing-page .book-track .spread { height: 100%; }
+.gallery-page .book-counter, .stargazing-page .book-counter { margin-top: 0.75rem; }
