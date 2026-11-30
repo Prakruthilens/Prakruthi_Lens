@@ -401,13 +401,13 @@ body.home-page .hero-title::after {
   -webkit-mask-position: -100% 0;
   mask-position: -100% 0;
   opacity: 0;
-  animation: goldEdgeSweep 5.6s cubic-bezier(0.22, 0.61, 0.36, 1) 2s infinite;
+  animation: goldEdgeSweep 10s linear 2s infinite;
   pointer-events: none;
 }
 @keyframes goldEdgeSweep {
   0% { -webkit-mask-position: -100% 0; mask-position: -100% 0; opacity: 0; }
-  5% { opacity: 1; }
-  25% { -webkit-mask-position: 200% 0; mask-position: 200% 0; opacity: 1; }
-  30% { opacity: 0; }
+  3% { opacity: 1; }
+  80% { -webkit-mask-position: 200% 0; mask-position: 200% 0; opacity: 1; }
+  85% { opacity: 0; }
   100% { -webkit-mask-position: 200% 0; mask-position: 200% 0; opacity: 0; }
 }
