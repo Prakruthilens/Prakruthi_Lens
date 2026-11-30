@@ -170,7 +170,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 5vw; }
   from { background-position: center 56%; }
   to { background-position: center 68%; }
 }
-.about-title {
+.about-title, .overlay-title {
   position: relative; z-index: 1;
   text-align: center;
   font-family: "Fraunces", Georgia, serif;
@@ -194,6 +194,35 @@ body.about-page { background-color: #10160e; background-image: none; }
 .about-page .section p { color: #fdf6e9; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
 .about-page .hl-forest { color: #b5e3a8; }
 .about-page .hl-amber { color: #ffd98a; }
+
+/* ---- Stargazing page: blue star background + notebook ---- */
+.stars-bg {
+  position: fixed; inset: 0; z-index: 0;
+  background-size: cover; background-position: center;
+}
+.stars-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5, 9, 20, 0.35), rgba(5, 9, 20, 0.45) 50%, rgba(5, 9, 20, 0.55));
+}
+body.stargazing-page { background-color: #050914; background-image: none; }
+.stargazing-page main { position: relative; z-index: 1; }
+.stargazing-page footer { position: relative; z-index: 1; color: rgba(255, 248, 236, 0.85); border-top: 1px solid rgba(255, 250, 240, 0.25); }
+.stargazing-page .section { border-top: 0; }
+.stargazing-page .stargazing-intro p { color: #fdf6e9; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
+
+/* ---- Notebook spreads: grey pages, black text ---- */
+.notebook { display: flex; flex-direction: column; gap: 2.5rem; padding: 1rem 0 3rem; }
+.spread {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: #e8e6e1; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.spread-photo { display: flex; flex-direction: column; }
+.spread-photo img { width: 100%; height: 100%; object-fit: cover; display: block; flex: 1; min-height: 0; }
+.spread-story { padding: 2.5rem 2.25rem; color: #111; display: flex; flex-direction: column; justify-content: center; }
+.spread-story h3 { color: #111; font-size: 1.6rem; margin-bottom: 0.75rem; }
+.spread-story p { color: #111; }
+.spread.flip .spread-photo { order: 2; }
 .page-banner h1 {
   position: relative; z-index: 2;
   font-family: "Caveat", cursive; font-weight: 700;
@@ -260,11 +289,14 @@ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2.
   .hero-full { min-height: 520px; }
   .feature-row { grid-template-columns: 1fr; gap: 1.4rem; }
   .feature-row.flip .feature-photo { order: 0; }
+  .spread { grid-template-columns: 1fr; }
+  .spread.flip .spread-photo { order: 0; }
+  .spread-story { padding: 1.75rem 1.5rem; }
   .features { gap: 2.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg, .hero-title, .hero-veil, .scroll-cue, .slide, .slide-hint, .about-bg, .about-title { animation: none !important; }
-  .hero-title, .hero-veil, .scroll-cue, .slide-hint, .about-title { opacity: 1 !important; transform: none !important; }
+  .hero-bg, .hero-title, .hero-veil, .scroll-cue, .slide, .slide-hint, .about-bg, .about-title, .overlay-title { animation: none !important; }
+  .hero-title, .hero-veil, .scroll-cue, .slide-hint, .about-title, .overlay-title { opacity: 1 !important; transform: none !important; }
   .slide.active { opacity: 1 !important; }
 }
