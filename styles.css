@@ -428,7 +428,7 @@ body.home-page .hero-title::after {
 }
 
 /* ---- Gallery lightbox: tap a photo to see it large ---- */
-.gallery-page .spread-photo img { cursor: zoom-in; }
+.gallery-page .spread-photo img, .stargazing-page .spread-photo img { cursor: zoom-in; }
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
   display: none; align-items: center; justify-content: center;
