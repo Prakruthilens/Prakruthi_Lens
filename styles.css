@@ -432,7 +432,7 @@ body.home-page .hero-title::after {
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
   display: none; align-items: center; justify-content: center;
-  background: rgba(8, 6, 4, 0.92);
+  background: rgba(20, 14, 10, 0.45);
 }
 .lightbox.open { display: flex; }
 .lightbox-img {
