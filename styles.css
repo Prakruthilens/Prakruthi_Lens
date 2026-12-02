@@ -46,7 +46,8 @@ h3 { font-size: 1.25rem; }
 .nav-left { display: flex; gap: 2rem; }
 .nav-right { display: flex; gap: 2rem; justify-content: flex-end; grid-column: 3; }
 .nav a {
-  color: #fff; font-size: 0.78rem; font-weight: 600;
+  font-family: "Montserrat", "Inter", system-ui, sans-serif;
+  color: #fff; font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.22em; text-transform: uppercase;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
 }
